@@ -1,0 +1,30 @@
+import type { RouteRecordRaw } from 'vue-router'
+import <%= name %>Widget from "./<%= name %>.widget";
+
+const path = <%= name %>Widget.path;
+const name = <%= name %>Widget.name;
+<% if (configurable) { %>
+const configPagePath = <%= name %>Widget.configPagePath!.split('?')[0];
+
+const <%= name %>WidgetRoutes: RouteRecordRaw[] = [
+    {
+        path: path,
+        name: `${name}`,
+        component: () => import('./<%= name %>WidgetView.vue')
+    },
+    {
+        path: configPagePath,
+        name: `${name}.config`,
+        component: () => import('./<%= name %>ConfigView.vue')
+    }
+]
+<% } else { %>
+const <%= name %>WidgetRoutes: RouteRecordRaw[] = [
+    {
+        path: path,
+        name: `${name}`,
+        component: () => import('./<%= name %>WidgetView.vue')
+    }
+]
+<% }  %>
+export default <%= name %>WidgetRoutes;

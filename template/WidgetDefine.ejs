@@ -1,0 +1,21 @@
+import {Widget, WidgetKeyword} from "@widget-js/core";
+//TODO 修改组件信息，标题，描述，关键词
+const <%= name %>Widget = new Widget({
+name: "<%= widgetName %>",
+title: {"zh-CN": "<%= title %>"},
+description: {"zh-CN": ""},
+keywords: [WidgetKeyword.RECOMMEND],
+categories: [],
+lang: "zh-CN",
+width: <%= width %>,
+height: <%= height %>,
+minWidth: <%= minWidth %>,
+maxWidth: <%= maxWidth %>,
+minHeight: <%= minHeight %>,
+maxHeight: <%= maxHeight %>,
+previewImage: "修改为组件预览图地址",
+path: "/widget/<%= snakeCaseName %>",
+configPagePath: <% if (configurable) { %>"/widget/config/<%= snakeCaseName %>?width=600&height=500&frame=true&transparent=false"<% } else { %>undefined<% } %>
+})
+
+export default <%= name %>Widget;
